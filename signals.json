@@ -88072,5 +88072,257 @@
     "direction": "LONG",
     "candle_timestamp": 1796342400,
     "telegram_sent": true
+  },
+  "US2000_USDT_LONG_1796342400": {
+    "contract": "US2000_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "WMT_USDT_LONG_1796342400": {
+    "contract": "WMT_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "H100_USDT_LONG_1796342400": {
+    "contract": "H100_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "US30_USDT_LONG_1796342400": {
+    "contract": "US30_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "IWM_USDT_LONG_1796342400": {
+    "contract": "IWM_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "VALE_USDT_LONG_1796342400": {
+    "contract": "VALE_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "HD_USDT_LONG_1796342400": {
+    "contract": "HD_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "GLD_USDT_LONG_1796342400": {
+    "contract": "GLD_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "NEE_USDT_LONG_1796342400": {
+    "contract": "NEE_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "BWXT_USDT_LONG_1796342400": {
+    "contract": "BWXT_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "GD_USDT_LONG_1796342400": {
+    "contract": "GD_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "TRAHK_USDT_LONG_1796342400": {
+    "contract": "TRAHK_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "SBUX_USDT_LONG_1796342400": {
+    "contract": "SBUX_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "RTX_USDT_LONG_1796342400": {
+    "contract": "RTX_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "TLT_USDT_LONG_1796342400": {
+    "contract": "TLT_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "LIN_USDT_LONG_1796342400": {
+    "contract": "LIN_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "APD_USDT_LONG_1796342400": {
+    "contract": "APD_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "AMGN_USDT_LONG_1796342400": {
+    "contract": "AMGN_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "UK100_USDT_LONG_1796342400": {
+    "contract": "UK100_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "PFE_USDT_LONG_1796342400": {
+    "contract": "PFE_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "GER40_USDT_LONG_1796342400": {
+    "contract": "GER40_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "MRNA_USDT_LONG_1796342400": {
+    "contract": "MRNA_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "IBM_USDT_LONG_1796342400": {
+    "contract": "IBM_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "GTLB_USDT_LONG_1796342400": {
+    "contract": "GTLB_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "HLT_USDT_LONG_1796342400": {
+    "contract": "HLT_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "ZM_USDT_LONG_1796342400": {
+    "contract": "ZM_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "LLY_USDT_LONG_1796342400": {
+    "contract": "LLY_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "NEM_USDT_LONG_1796342400": {
+    "contract": "NEM_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "XLV_USDT_LONG_1796342400": {
+    "contract": "XLV_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "FF_USDT_LONG_1796342400": {
+    "contract": "FF_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "DKNG_USDT_LONG_1796342400": {
+    "contract": "DKNG_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "ISRG_USDT_LONG_1796342400": {
+    "contract": "ISRG_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "IBB_USDT_LONG_1796342400": {
+    "contract": "IBB_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "SPOT_USDT_LONG_1796342400": {
+    "contract": "SPOT_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "TJX_USDT_LONG_1796342400": {
+    "contract": "TJX_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "AIOT_USDT_LONG_1796342400": {
+    "contract": "AIOT_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "XDC_USDT_LONG_1796342400": {
+    "contract": "XDC_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "FTNT_USDT_LONG_1796342400": {
+    "contract": "FTNT_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "ADBE_USDT_LONG_1796342400": {
+    "contract": "ADBE_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "IONQ_USDT_LONG_1796342400": {
+    "contract": "IONQ_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "AMEC_USDT_LONG_1796342400": {
+    "contract": "AMEC_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
+  },
+  "WEN_USDT_LONG_1796342400": {
+    "contract": "WEN_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796342400,
+    "telegram_sent": true
   }
 }
