@@ -88648,5 +88648,23 @@
     "direction": "LONG",
     "candle_timestamp": 1796428800,
     "telegram_sent": true
+  },
+  "PANW_USDT_LONG_1796428800": {
+    "contract": "PANW_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796428800,
+    "telegram_sent": true
+  },
+  "USDBRL_USDT_LONG_1796428800": {
+    "contract": "USDBRL_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796428800,
+    "telegram_sent": true
+  },
+  "ANT_USDT_LONG_1796428800": {
+    "contract": "ANT_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796428800,
+    "telegram_sent": true
   }
 }
