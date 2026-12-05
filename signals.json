@@ -88666,5 +88666,29 @@
     "direction": "LONG",
     "candle_timestamp": 1796428800,
     "telegram_sent": true
+  },
+  "AMGN_USDT_LONG_1796428800": {
+    "contract": "AMGN_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796428800,
+    "telegram_sent": true
+  },
+  "WUXIAPPTEC_USDT_LONG_1796428800": {
+    "contract": "WUXIAPPTEC_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796428800,
+    "telegram_sent": true
+  },
+  "RTX_USDT_LONG_1796428800": {
+    "contract": "RTX_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796428800,
+    "telegram_sent": true
+  },
+  "VVV_USDT_LONG_1796428800": {
+    "contract": "VVV_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1796428800,
+    "telegram_sent": true
   }
 }
