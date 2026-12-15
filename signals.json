@@ -97792,5 +97792,77 @@
     "direction": "LONG",
     "candle_timestamp": 1797206400,
     "telegram_sent": true
+  },
+  "SONY_USDT_LONG_1797292800": {
+    "contract": "SONY_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797292800,
+    "telegram_sent": true
+  },
+  "AMGN_USDT_LONG_1797292800": {
+    "contract": "AMGN_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797292800,
+    "telegram_sent": true
+  },
+  "NAURA_USDT_LONG_1797292800": {
+    "contract": "NAURA_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797292800,
+    "telegram_sent": true
+  },
+  "NVD_USDT_LONG_1797292800": {
+    "contract": "NVD_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797292800,
+    "telegram_sent": true
+  },
+  "JNJ_USDT_LONG_1797292800": {
+    "contract": "JNJ_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797292800,
+    "telegram_sent": true
+  },
+  "OKTA_USDT_LONG_1797292800": {
+    "contract": "OKTA_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797292800,
+    "telegram_sent": true
+  },
+  "SHENHUA_USDT_LONG_1797292800": {
+    "contract": "SHENHUA_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797292800,
+    "telegram_sent": true
+  },
+  "CT_USDT_LONG_1797292800": {
+    "contract": "CT_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797292800,
+    "telegram_sent": true
+  },
+  "BREV_USDT_LONG_1797292800": {
+    "contract": "BREV_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797292800,
+    "telegram_sent": true
+  },
+  "YANGTZE_USDT_LONG_1797292800": {
+    "contract": "YANGTZE_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797292800,
+    "telegram_sent": true
+  },
+  "SKDD_USDT_LONG_1797292800": {
+    "contract": "SKDD_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797292800,
+    "telegram_sent": true
+  },
+  "MIDEA_USDT_LONG_1797292800": {
+    "contract": "MIDEA_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797292800,
+    "telegram_sent": true
   }
 }
