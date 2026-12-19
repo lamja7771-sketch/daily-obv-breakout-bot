@@ -107374,5 +107374,77 @@
     "direction": "LONG",
     "candle_timestamp": 1797638400,
     "telegram_sent": true
+  },
+  "ZIJINMINING_USDT_LONG_1797638400": {
+    "contract": "ZIJINMINING_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797638400,
+    "telegram_sent": true
+  },
+  "AEVO_USDT_LONG_1797638400": {
+    "contract": "AEVO_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797638400,
+    "telegram_sent": true
+  },
+  "GLXY_USDT_LONG_1797638400": {
+    "contract": "GLXY_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797638400,
+    "telegram_sent": true
+  },
+  "TLT_USDT_LONG_1797638400": {
+    "contract": "TLT_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797638400,
+    "telegram_sent": true
+  },
+  "TURBO_USDT_LONG_1797638400": {
+    "contract": "TURBO_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797638400,
+    "telegram_sent": true
+  },
+  "BILL_USDT_LONG_1797638400": {
+    "contract": "BILL_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797638400,
+    "telegram_sent": true
+  },
+  "OURA_USDT_LONG_1797638400": {
+    "contract": "OURA_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797638400,
+    "telegram_sent": true
+  },
+  "ZEST_USDT_LONG_1797638400": {
+    "contract": "ZEST_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797638400,
+    "telegram_sent": true
+  },
+  "MET_USDT_LONG_1797638400": {
+    "contract": "MET_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797638400,
+    "telegram_sent": true
+  },
+  "0G_USDT_LONG_1797638400": {
+    "contract": "0G_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797638400,
+    "telegram_sent": true
+  },
+  "VIRTUAL_USDT_LONG_1797638400": {
+    "contract": "VIRTUAL_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797638400,
+    "telegram_sent": true
+  },
+  "ZHIPUHKD_USDT_LONG_1797638400": {
+    "contract": "ZHIPUHKD_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797638400,
+    "telegram_sent": true
   }
 }
