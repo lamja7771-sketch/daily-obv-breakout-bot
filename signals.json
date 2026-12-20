@@ -107446,5 +107446,95 @@
     "direction": "LONG",
     "candle_timestamp": 1797638400,
     "telegram_sent": true
+  },
+  "HTGD_USDT_LONG_1797724800": {
+    "contract": "HTGD_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797724800,
+    "telegram_sent": true
+  },
+  "GE_USDT_LONG_1797724800": {
+    "contract": "GE_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797724800,
+    "telegram_sent": true
+  },
+  "GME_USDT_LONG_1797724800": {
+    "contract": "GME_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797724800,
+    "telegram_sent": true
+  },
+  "JPM_USDT_LONG_1797724800": {
+    "contract": "JPM_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797724800,
+    "telegram_sent": true
+  },
+  "TMUS_USDT_LONG_1797724800": {
+    "contract": "TMUS_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797724800,
+    "telegram_sent": true
+  },
+  "GLXY_USDT_LONG_1797724800": {
+    "contract": "GLXY_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797724800,
+    "telegram_sent": true
+  },
+  "ADBE_USDT_LONG_1797724800": {
+    "contract": "ADBE_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797724800,
+    "telegram_sent": true
+  },
+  "HPE_USDT_LONG_1797724800": {
+    "contract": "HPE_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797724800,
+    "telegram_sent": true
+  },
+  "SKDD_USDT_LONG_1797724800": {
+    "contract": "SKDD_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797724800,
+    "telegram_sent": true
+  },
+  "PAPER_USDT_LONG_1797724800": {
+    "contract": "PAPER_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797724800,
+    "telegram_sent": true
+  },
+  "LEN_USDT_LONG_1797724800": {
+    "contract": "LEN_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797724800,
+    "telegram_sent": true
+  },
+  "PURR_USDT_LONG_1797724800": {
+    "contract": "PURR_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797724800,
+    "telegram_sent": true
+  },
+  "EGLD_USDT_LONG_1797724800": {
+    "contract": "EGLD_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797724800,
+    "telegram_sent": true
+  },
+  "COW_USDT_LONG_1797724800": {
+    "contract": "COW_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797724800,
+    "telegram_sent": true
+  },
+  "VVV_USDT_LONG_1797724800": {
+    "contract": "VVV_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1797724800,
+    "telegram_sent": true
   }
 }
