@@ -117436,5 +117436,83 @@
     "direction": "LONG",
     "candle_timestamp": 1798243200,
     "telegram_sent": true
+  },
+  "ABBV_USDT_LONG_1798243200": {
+    "contract": "ABBV_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798243200,
+    "telegram_sent": true
+  },
+  "BA_USDT_LONG_1798243200": {
+    "contract": "BA_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798243200,
+    "telegram_sent": true
+  },
+  "INTU_USDT_LONG_1798243200": {
+    "contract": "INTU_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798243200,
+    "telegram_sent": true
+  },
+  "NVDA_USDT_LONG_1798243200": {
+    "contract": "NVDA_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798243200,
+    "telegram_sent": true
+  },
+  "BEL_USDT_LONG_1798243200": {
+    "contract": "BEL_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798243200,
+    "telegram_sent": true
+  },
+  "NOW_USDT_LONG_1798243200": {
+    "contract": "NOW_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798243200,
+    "telegram_sent": true
+  },
+  "NVDL_USDT_LONG_1798243200": {
+    "contract": "NVDL_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798243200,
+    "telegram_sent": true
+  },
+  "GME_USDT_LONG_1798243200": {
+    "contract": "GME_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798243200,
+    "telegram_sent": true
+  },
+  "SMTC_USDT_LONG_1798243200": {
+    "contract": "SMTC_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798243200,
+    "telegram_sent": true
+  },
+  "TZA_USDT_LONG_1798243200": {
+    "contract": "TZA_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798243200,
+    "telegram_sent": true
+  },
+  "ZORA_USDT_LONG_1798243200": {
+    "contract": "ZORA_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798243200,
+    "telegram_sent": true
+  },
+  "TWASX_USDT_LONG_1798243200": {
+    "contract": "TWASX_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798243200,
+    "telegram_sent": true
+  },
+  "GRAL_USDT_LONG_1798243200": {
+    "contract": "GRAL_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798243200,
+    "telegram_sent": true
   }
 }
