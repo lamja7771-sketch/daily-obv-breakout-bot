@@ -124912,5 +124912,155 @@
     "direction": "LONG",
     "candle_timestamp": 1798675200,
     "telegram_sent": true
+  },
+  "XAUT_USDT_LONG_1798675200": {
+    "contract": "XAUT_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "POLYMARKET_USDT_LONG_1798675200": {
+    "contract": "POLYMARKET_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "HK50_USDT_LONG_1798675200": {
+    "contract": "HK50_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "PAXG_USDT_LONG_1798675200": {
+    "contract": "PAXG_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "XAU_USDT_LONG_1798675200": {
+    "contract": "XAU_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "SYTECH_USDT_LONG_1798675200": {
+    "contract": "SYTECH_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "LULU_USDT_LONG_1798675200": {
+    "contract": "LULU_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "STRK_USDT_LONG_1798675200": {
+    "contract": "STRK_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "BLSH_USDT_LONG_1798675200": {
+    "contract": "BLSH_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "HSCHKD_USDT_LONG_1798675200": {
+    "contract": "HSCHKD_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "FXI_USDT_LONG_1798675200": {
+    "contract": "FXI_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "LAOPU_USDT_LONG_1798675200": {
+    "contract": "LAOPU_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "SAFE_USDT_LONG_1798675200": {
+    "contract": "SAFE_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "LINEA_USDT_LONG_1798675200": {
+    "contract": "LINEA_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "MET_USDT_LONG_1798675200": {
+    "contract": "MET_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "CIG_USDT_LONG_1798675200": {
+    "contract": "CIG_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "PUMP_USDT_LONG_1798675200": {
+    "contract": "PUMP_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "ZKP_USDT_LONG_1798675200": {
+    "contract": "ZKP_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "WEN_USDT_LONG_1798675200": {
+    "contract": "WEN_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "SFP_USDT_LONG_1798675200": {
+    "contract": "SFP_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "PURR_USDT_LONG_1798675200": {
+    "contract": "PURR_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "OKB_USDT_LONG_1798675200": {
+    "contract": "OKB_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "SOMI_USDT_LONG_1798675200": {
+    "contract": "SOMI_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "SKDD_USDT_LONG_1798675200": {
+    "contract": "SKDD_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
+  },
+  "BREV_USDT_LONG_1798675200": {
+    "contract": "BREV_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798675200,
+    "telegram_sent": true
   }
 }
