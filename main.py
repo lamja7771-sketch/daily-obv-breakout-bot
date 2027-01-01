@@ -1,10 +1,14 @@
+
 import os
 import json
 import time
 import math
+import random
+import threading
 import requests
-from datetime import datetime, timezone
+
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
 
 # ============================================================
 # GATE.IO 3-CANDLE BULLISH BREAKOUT BOT
@@ -16,21 +20,29 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 #   Candle 3: live price breaks above Candle 2 high
 #
 # Candle 1 and Candle 2 must be completed candles.
-# Candle 3 is live/forming. Alerts are detected on each GitHub
-# Actions scan; with a 5-minute schedule, this is NOT tick-by-tick.
+# Candle 3 is live/forming.
+#
+# Scans every 5 minutes through GitHub Actions.
+# LONG ONLY.
+# ============================================================
+
+
+# ============================================================
+# CONFIGURATION
 # ============================================================
 
 BASE_URL = "https://api.gateio.ws/api/v4"
 
 TIMEFRAMES = {
     "15m": {"interval": "15m", "seconds": 15 * 60},
-    "1h":  {"interval": "1h",  "seconds": 60 * 60},
-    "4h":  {"interval": "4h",  "seconds": 4 * 60 * 60},
+    "1h": {"interval": "1h", "seconds": 60 * 60},
+    "4h": {"interval": "4h", "seconds": 4 * 60 * 60},
 }
 
 CANDLE_LIMIT = 120
 SMA_LENGTH = 50
 SWING_LENGTH = 5
+
 ZONE_TOLERANCE_PERCENT = 0.30
 MIN_ZONE_TOUCHES = 2
 
@@ -38,6 +50,11 @@ MAX_WORKERS = 8
 MAX_RETRIES = 4
 RETRY_DELAY = 1.5
 REQUEST_TIMEOUT = 20
+
+# Conservative shared request pacing.
+# All worker threads use the same limiter.
+REQUESTS_PER_SECOND = 18.0
+REQUEST_INTERVAL = 1.0 / REQUESTS_PER_SECOND
 
 HISTORY_FILE = "signals.json"
 
@@ -50,8 +67,13 @@ HEADERS = {
     "User-Agent": "GateIO-3-Candle-Breakout-Bot/1.0",
 }
 
-session = requests.Session()
-session.headers.update(HEADERS)
+# Thread-safe request limiter.
+rate_lock = threading.Lock()
+next_request_time = 0.0
+blocked_until = 0.0
+
+# Each worker gets its own HTTP session.
+thread_local = threading.local()
 
 
 # ============================================================
@@ -69,40 +91,166 @@ print("Candle 3: live price above Candle 2 HIGH")
 print("Levels: SMA50 + swing highs/lows + repeated-test zones")
 print("Direction: LONG ONLY")
 print("Alert: live/intrabar; Candle 3 does not need to close")
+print(f"API pacing: {REQUESTS_PER_SECOND} requests/second")
 print("=" * 68)
 
 
 # ============================================================
-# API
+# HTTP SESSION
+# ============================================================
+
+def get_session():
+    if not hasattr(thread_local, "session"):
+        thread_local.session = requests.Session()
+        thread_local.session.headers.update(HEADERS)
+
+    return thread_local.session
+
+
+# ============================================================
+# SHARED API RATE LIMITER
+# ============================================================
+
+def wait_for_request_slot():
+    """
+    Reserve a shared request slot across all worker threads.
+
+    If Gate.io returns HTTP 429, all workers respect the
+    shared blocked_until timestamp.
+    """
+    global next_request_time
+
+    while True:
+        with rate_lock:
+            now = time.time()
+
+            scheduled_time = max(
+                now,
+                next_request_time,
+                blocked_until,
+            )
+
+            next_request_time = (
+                scheduled_time + REQUEST_INTERVAL
+            )
+
+        delay = scheduled_time - time.time()
+
+        if delay > 0:
+            time.sleep(delay)
+
+        # Check again in case another thread received a 429
+        # while this thread was waiting.
+        with rate_lock:
+            if time.time() >= blocked_until:
+                return
+
+
+def apply_rate_limit(response, attempt):
+    """
+    Pause all workers after a 429 response.
+    Uses Gate's reset header or Retry-After when available.
+    """
+    global blocked_until
+
+    now = time.time()
+    wait_time = 0.0
+
+    reset_timestamp = response.headers.get(
+        "X-Gate-RateLimit-Reset-Timestamp"
+    )
+
+    retry_after = response.headers.get("Retry-After")
+
+    if reset_timestamp:
+        try:
+            reset_value = float(reset_timestamp)
+
+            # Support either seconds or milliseconds.
+            if reset_value > 1_000_000_000_000:
+                reset_value /= 1000.0
+
+            wait_time = max(0.0, reset_value - now)
+
+        except (TypeError, ValueError):
+            wait_time = 0.0
+
+    if wait_time <= 0 and retry_after:
+        try:
+            wait_time = max(0.0, float(retry_after))
+        except (TypeError, ValueError):
+            wait_time = 0.0
+
+    if wait_time <= 0:
+        wait_time = RETRY_DELAY * attempt
+
+    wait_time += random.uniform(0.2, 0.8)
+
+    with rate_lock:
+        blocked_until = max(
+            blocked_until,
+            time.time() + wait_time,
+        )
+
+    print(
+        f"Gate rate limit reached. "
+        f"Pausing requests for {wait_time:.1f}s..."
+    )
+
+
+# ============================================================
+# API REQUEST
 # ============================================================
 
 def api_get(endpoint, params=None):
     last_error = None
+    request_session = get_session()
 
     for attempt in range(1, MAX_RETRIES + 1):
+
+        wait_for_request_slot()
+
         try:
-            response = session.get(
+            response = request_session.get(
                 BASE_URL + endpoint,
                 params=params,
                 timeout=REQUEST_TIMEOUT,
             )
 
             if response.status_code == 429:
-                wait_time = RETRY_DELAY * attempt
-                print(f"Rate limited. Waiting {wait_time:.1f}s...")
-                time.sleep(wait_time)
+                last_error = "HTTP 429 rate limit"
+                apply_rate_limit(response, attempt)
                 continue
 
             response.raise_for_status()
+
             return response.json()
 
         except Exception as exc:
             last_error = exc
+
             if attempt < MAX_RETRIES:
-                time.sleep(RETRY_DELAY * attempt)
+                delay = (
+                    RETRY_DELAY * attempt
+                    + random.uniform(0.2, 0.8)
+                )
 
-    raise RuntimeError(f"API request failed: {last_error}")
+                print(
+                    f"API error. Retry {attempt}/{MAX_RETRIES} "
+                    f"in {delay:.1f}s: {exc}"
+                )
 
+                time.sleep(delay)
+
+    raise RuntimeError(
+        f"API request failed after {MAX_RETRIES} attempts: "
+        f"{last_error}"
+    )
+
+
+# ============================================================
+# CONTRACTS
+# ============================================================
 
 def get_contracts():
     data = api_get("/futures/usdt/contracts")
@@ -116,6 +264,7 @@ def get_contracts():
             continue
 
         name = item.get("name")
+
         if not name or not name.endswith("_USDT"):
             continue
 
@@ -126,6 +275,10 @@ def get_contracts():
 
     return contracts
 
+
+# ============================================================
+# LIVE PRICES
+# ============================================================
 
 def get_all_live_prices():
     data = api_get("/futures/usdt/tickers")
@@ -146,8 +299,10 @@ def get_all_live_prices():
 
         try:
             price = float(last_price)
+
             if math.isfinite(price) and price > 0:
                 prices[contract] = price
+
         except (TypeError, ValueError):
             continue
 
@@ -167,8 +322,16 @@ def normalize_candles(data):
     for item in data:
         try:
             if isinstance(item, dict):
-                timestamp = item.get("t", item.get("timestamp"))
-                open_price = item.get("o", item.get("open"))
+                timestamp = item.get(
+                    "t",
+                    item.get("timestamp")
+                )
+
+                open_price = item.get(
+                    "o",
+                    item.get("open")
+                )
+
                 high = item.get("h", item.get("high"))
                 low = item.get("l", item.get("low"))
                 close = item.get("c", item.get("close"))
@@ -180,7 +343,8 @@ def normalize_candles(data):
                     "timestamp": int(float(timestamp)),
                     "open": (
                         float(open_price)
-                        if open_price is not None else None
+                        if open_price is not None
+                        else None
                     ),
                     "high": float(high),
                     "low": float(low),
@@ -188,24 +352,38 @@ def normalize_candles(data):
                 }
 
             elif isinstance(item, (list, tuple)) and len(item) >= 5:
-                # Gate.io futures candlesticks commonly return:
+                # Gate.io futures candle format:
                 # [timestamp, volume, close, high, low]
-                # If an open value is supplied as a sixth item, use it.
+                # If open is supplied as a sixth item, use it.
+
                 candle = {
                     "timestamp": int(float(item[0])),
                     "close": float(item[2]),
                     "high": float(item[3]),
                     "low": float(item[4]),
-                    "open": float(item[5]) if len(item) >= 6 else None,
+                    "open": (
+                        float(item[5])
+                        if len(item) >= 6
+                        else None
+                    ),
                 }
+
             else:
                 continue
 
-            values = (candle["high"], candle["low"], candle["close"])
+            values = (
+                candle["high"],
+                candle["low"],
+                candle["close"],
+            )
+
             if not all(math.isfinite(v) for v in values):
                 continue
 
-            if candle["open"] is not None and not math.isfinite(candle["open"]):
+            if (
+                candle["open"] is not None
+                and not math.isfinite(candle["open"])
+            ):
                 continue
 
             if candle["low"] <= 0 or candle["high"] <= 0:
@@ -217,11 +395,18 @@ def normalize_candles(data):
             continue
 
     # Remove duplicate timestamps and sort oldest to newest.
-    unique = {c["timestamp"]: c for c in candles}
-    candles = sorted(unique.values(), key=lambda x: x["timestamp"])
+    unique = {
+        candle["timestamp"]: candle
+        for candle in candles
+    }
+
+    candles = sorted(
+        unique.values(),
+        key=lambda item: item["timestamp"],
+    )
 
     # Gate's compact futures candle response may not include open.
-    # For continuous futures candles, the open is the previous candle's close.
+    # Retain the existing previous-close fallback.
     for index, candle in enumerate(candles):
         if candle["open"] is None:
             if index == 0:
@@ -232,13 +417,22 @@ def normalize_candles(data):
     return candles
 
 
+# ============================================================
+# FETCH CANDLES
+# ============================================================
+
 def get_candles(contract, interval):
     params = {
         "contract": contract,
         "interval": interval,
         "limit": CANDLE_LIMIT,
     }
-    raw = api_get("/futures/usdt/candlesticks", params=params)
+
+    raw = api_get(
+        "/futures/usdt/candlesticks",
+        params=params,
+    )
+
     candles = normalize_candles(raw)
 
     if len(candles) < SMA_LENGTH + 3:
@@ -251,7 +445,7 @@ def get_candles(contract, interval):
 
 
 # ============================================================
-# HISTORY
+# SIGNAL HISTORY
 # ============================================================
 
 def load_history():
@@ -259,9 +453,15 @@ def load_history():
         return {}
 
     try:
-        with open(HISTORY_FILE, "r", encoding="utf-8") as file:
+        with open(
+            HISTORY_FILE,
+            "r",
+            encoding="utf-8",
+        ) as file:
             data = json.load(file)
+
         return data if isinstance(data, dict) else {}
+
     except Exception as exc:
         print(f"History read warning: {exc}")
         return {}
@@ -269,33 +469,55 @@ def load_history():
 
 def save_history(history):
     temp_file = HISTORY_FILE + ".tmp"
-    with open(temp_file, "w", encoding="utf-8") as file:
-        json.dump(history, file, indent=2, ensure_ascii=False)
+
+    with open(
+        temp_file,
+        "w",
+        encoding="utf-8",
+    ) as file:
+        json.dump(
+            history,
+            file,
+            indent=2,
+            ensure_ascii=False,
+        )
+
     os.replace(temp_file, HISTORY_FILE)
 
 
 # ============================================================
-# TECHNICAL LEVELS
+# SMA
 # ============================================================
 
 def sma_at(candles, index, length=SMA_LENGTH):
     start = index - length + 1
+
     if start < 0:
         return None
 
-    closes = [candles[i]["close"] for i in range(start, index + 1)]
+    closes = [
+        candles[i]["close"]
+        for i in range(start, index + 1)
+    ]
+
     if len(closes) != length:
         return None
 
     return sum(closes) / length
 
 
+# ============================================================
+# CONFIRMED SWING LEVELS
+# ============================================================
+
 def find_confirmed_swing_levels(candles_before_c1):
     """
-    Finds confirmed swing highs and lows using SWING_LENGTH bars
-    on both sides. Only candles before Candle 1 are supplied, so
-    the level calculation does not use future candles.
+    Finds confirmed swing highs and lows using SWING_LENGTH
+    bars on both sides.
+
+    Only candles before Candle 1 are supplied.
     """
+
     levels = []
     n = len(candles_before_c1)
     left_right = SWING_LENGTH
@@ -303,16 +525,28 @@ def find_confirmed_swing_levels(candles_before_c1):
     if n < (left_right * 2 + 1):
         return levels
 
-    for i in range(left_right, n - left_right):
+    for i in range(
+        left_right,
+        n - left_right,
+    ):
         candle = candles_before_c1[i]
-        left = candles_before_c1[i - left_right:i]
-        right = candles_before_c1[i + 1:i + left_right + 1]
+
+        left = candles_before_c1[
+            i - left_right:i
+        ]
+
+        right = candles_before_c1[
+            i + 1:i + left_right + 1
+        ]
 
         is_swing_high = all(
-            candle["high"] > other["high"] for other in left + right
+            candle["high"] > other["high"]
+            for other in left + right
         )
+
         is_swing_low = all(
-            candle["low"] < other["low"] for other in left + right
+            candle["low"] < other["low"]
+            for other in left + right
         )
 
         if is_swing_high:
@@ -332,28 +566,41 @@ def find_confirmed_swing_levels(candles_before_c1):
     return levels
 
 
+# ============================================================
+# HORIZONTAL ZONES
+# ============================================================
+
 def build_horizontal_zones(candles_before_c1):
     """
     Builds horizontal zones from confirmed swing levels.
+
     A single confirmed swing is accepted as an automatic level.
     A zone with MIN_ZONE_TOUCHES or more historical tests is
     labelled as a repeated-test zone.
     """
-    swing_levels = find_confirmed_swing_levels(candles_before_c1)
+
+    swing_levels = find_confirmed_swing_levels(
+        candles_before_c1
+    )
+
     zones = []
 
     for candidate in swing_levels:
         level = candidate["price"]
-        tolerance = level * ZONE_TOLERANCE_PERCENT / 100.0
 
-        # Count distinct historical candles that tested the level.
+        tolerance = (
+            level * ZONE_TOLERANCE_PERCENT / 100.0
+        )
+
         touches = 0
+
         for candle in candles_before_c1:
-            if candle["low"] <= level + tolerance and candle["high"] >= level - tolerance:
+            if (
+                candle["low"] <= level + tolerance
+                and candle["high"] >= level - tolerance
+            ):
                 touches += 1
 
-        # Keep the confirmed swing even if it has only one test.
-        # Multiple tests make it a stronger repeated-test zone.
         zones.append({
             "price": level,
             "kind": (
@@ -367,12 +614,16 @@ def build_horizontal_zones(candles_before_c1):
     return zones
 
 
+# ============================================================
+# FIND BROKEN LEVEL
+# ============================================================
+
 def find_broken_level(candles, c1_index):
     """
-    Return the closest valid level crossed by Candle 1.
-    Candle 1 must close above the level and the prior candle
-    must have closed at/below it.
+    Candle 1 must close above a level.
+    The previous candle must have closed at or below it.
     """
+
     c1 = candles[c1_index]
     previous = candles[c1_index - 1]
 
@@ -382,30 +633,43 @@ def find_broken_level(candles, c1_index):
     sma_now = sma_at(candles, c1_index)
     sma_previous = sma_at(candles, c1_index - 1)
 
-    if sma_now is not None and sma_previous is not None:
-        if previous["close"] <= sma_previous and c1["close"] > sma_now:
+    if (
+        sma_now is not None
+        and sma_previous is not None
+    ):
+        if (
+            previous["close"] <= sma_previous
+            and c1["close"] > sma_now
+        ):
             candidates.append({
                 "price": sma_now,
                 "kind": "SMA50",
                 "touches": 0,
             })
 
-    # Horizontal swing levels and repeated-test zones.
+    # Swing levels and repeated-test zones.
     historical = candles[:c1_index]
+
     zones = build_horizontal_zones(historical)
 
     for zone in zones:
         level = zone["price"]
 
-        if previous["close"] <= level and c1["close"] > level:
+        if (
+            previous["close"] <= level
+            and c1["close"] > level
+        ):
             candidates.append(zone)
 
     if not candidates:
         return None
 
-    # Choose the highest crossed level below Candle 1 close:
-    # the nearest level that Candle 1 has broken.
-    candidates.sort(key=lambda x: x["price"], reverse=True)
+    # Choose the highest crossed level below Candle 1 close.
+    candidates.sort(
+        key=lambda item: item["price"],
+        reverse=True,
+    )
+
     return candidates[0]
 
 
@@ -413,66 +677,92 @@ def find_broken_level(candles, c1_index):
 # PATTERN DETECTION
 # ============================================================
 
-def check_timeframe(contract, timeframe, live_price, now):
+def check_timeframe(
+    contract,
+    timeframe,
+    live_price,
+    now,
+):
     settings = TIMEFRAMES[timeframe]
+
     interval_seconds = settings["seconds"]
 
-    candles = get_candles(contract, settings["interval"])
+    candles = get_candles(
+        contract,
+        settings["interval"],
+    )
 
-    # The current candle's opening timestamp according to UTC.
-    current_candle_open = (now // interval_seconds) * interval_seconds
+    # Current candle opening timestamp according to UTC.
+    current_candle_open = (
+        now // interval_seconds
+    ) * interval_seconds
 
-    # Use only completed candles. Candle 3 remains live/forming.
+    # Use only completed candles.
     completed = [
-        candle for candle in candles
-        if candle["timestamp"] + interval_seconds <= now
+        candle
+        for candle in candles
+        if (
+            candle["timestamp"] + interval_seconds
+            <= now
+        )
     ]
 
     if len(completed) < SMA_LENGTH + 2:
         return None
 
-    # The latest two completed candles are Candle 1 and Candle 2.
+    # Latest two completed candles.
     c1 = completed[-2]
     c2 = completed[-1]
 
-    # Confirm these candles are consecutive and Candle 2 is the
-    # immediately preceding candle to the current live Candle 3.
-    if c2["timestamp"] != c1["timestamp"] + interval_seconds:
+    # Confirm consecutive candles.
+    if (
+        c2["timestamp"]
+        != c1["timestamp"] + interval_seconds
+    ):
         return None
 
-    if c2["timestamp"] + interval_seconds != current_candle_open:
+    # Candle 2 must immediately precede live Candle 3.
+    if (
+        c2["timestamp"] + interval_seconds
+        != current_candle_open
+    ):
         return None
 
     # Candle 1 must be bullish.
     if c1["close"] <= c1["open"]:
         return None
 
-    # Candle 2 must be bearish. No size restriction is applied.
+    # Candle 2 must be bearish.
     if c2["close"] >= c2["open"]:
         return None
 
-    # Locate Candle 1 in the full candle list for SMA calculations.
     timestamp_to_index = {
         candle["timestamp"]: index
         for index, candle in enumerate(candles)
     }
 
-    c1_index = timestamp_to_index.get(c1["timestamp"])
+    c1_index = timestamp_to_index.get(
+        c1["timestamp"]
+    )
+
     if c1_index is None or c1_index < SMA_LENGTH:
         return None
 
-    broken_level = find_broken_level(candles, c1_index)
+    broken_level = find_broken_level(
+        candles,
+        c1_index,
+    )
+
     if broken_level is None:
         return None
 
-    # Candle 3 live breakout: price must be above Candle 2 high.
-    # This is an intrabar condition; Candle 3 does not need to close.
+    # Candle 3 live breakout.
     if live_price <= c2["high"]:
         return None
 
-    # Also ensure the current live candle has actually traded above
-    # Candle 2 high, using the current live price as the trigger.
-    distance_percent = ((live_price - c2["high"]) / c2["high"]) * 100.0
+    distance_percent = (
+        (live_price - c2["high"]) / c2["high"]
+    ) * 100.0
 
     return {
         "contract": contract,
@@ -481,24 +771,38 @@ def check_timeframe(contract, timeframe, live_price, now):
         "level": broken_level["price"],
         "level_type": broken_level["kind"],
         "level_touches": broken_level.get("touches", 0),
+
         "candle1_timestamp": c1["timestamp"],
         "candle1_open": c1["open"],
         "candle1_close": c1["close"],
+
         "candle2_timestamp": c2["timestamp"],
         "candle2_high": c2["high"],
         "candle2_low": c2["low"],
         "candle2_open": c2["open"],
         "candle2_close": c2["close"],
+
         "live_price": live_price,
         "breakout_distance_percent": distance_percent,
         "candle3_timestamp": current_candle_open,
     }
 
 
+# ============================================================
+# WORKER
+# ============================================================
+
 def check_contract_timeframe(args):
     contract, timeframe, live_price, now = args
+
     try:
-        return check_timeframe(contract, timeframe, live_price, now)
+        return check_timeframe(
+            contract,
+            timeframe,
+            live_price,
+            now,
+        )
+
     except Exception as exc:
         return {
             "error": str(exc),
@@ -535,7 +839,11 @@ def send_telegram(message, chat_id):
     if not chat_id:
         return False
 
-    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+    url = (
+        f"https://api.telegram.org/"
+        f"bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+    )
+
     payload = {
         "chat_id": chat_id,
         "text": message,
@@ -543,20 +851,44 @@ def send_telegram(message, chat_id):
     }
 
     try:
-        response = requests.post(url, json=payload, timeout=20)
+        response = requests.post(
+            url,
+            json=payload,
+            timeout=20,
+        )
+
         if response.status_code == 200:
-            return True
+            try:
+                result = response.json()
+
+                if result.get("ok") is True:
+                    return True
+
+                print(
+                    "Telegram rejected message: "
+                    f"{str(result)[:300]}"
+                )
+                return False
+
+            except ValueError:
+                print("Telegram returned invalid JSON.")
+                return False
 
         print(
             f"Telegram error {response.status_code}: "
             f"{response.text[:300]}"
         )
+
         return False
 
     except Exception as exc:
         print(f"Telegram exception: {exc}")
         return False
 
+
+# ============================================================
+# BUILD TELEGRAM MESSAGE
+# ============================================================
 
 def build_message(signals):
     lines = [
@@ -566,29 +898,56 @@ def build_message(signals):
         "",
     ]
 
-    timeframe_order = {"15m": 0, "1h": 1, "4h": 2}
+    timeframe_order = {
+        "15m": 0,
+        "1h": 1,
+        "4h": 2,
+    }
+
     signals = sorted(
         signals,
         key=lambda item: (
-            timeframe_order.get(item["timeframe"], 9),
+            timeframe_order.get(
+                item["timeframe"],
+                9,
+            ),
             item["contract"],
         ),
     )
 
     for signal in signals:
-        symbol = signal["contract"].replace("_USDT", "")
+        symbol = signal["contract"].replace(
+            "_USDT",
+            "",
+        )
+
         lines.extend([
             f"🟢 {symbol} — {signal['timeframe']}",
-            f"Level broken by Candle 1: {signal['level']:.10g}",
+            (
+                "Level broken by Candle 1: "
+                f"{signal['level']:.10g}"
+            ),
             f"Level type: {signal['level_type']}",
-            f"Candle 1 close: {signal['candle1_close']:.10g}",
-            f"Candle 2 high: {signal['candle2_high']:.10g}",
-            f"Live price: {signal['live_price']:.10g}",
+            (
+                "Candle 1 close: "
+                f"{signal['candle1_close']:.10g}"
+            ),
+            (
+                "Candle 2 high: "
+                f"{signal['candle2_high']:.10g}"
+            ),
+            (
+                "Live price: "
+                f"{signal['live_price']:.10g}"
+            ),
             (
                 "Above Candle 2 high: "
                 f"+{signal['breakout_distance_percent']:.2f}%"
             ),
-            "Pattern: Green breakout → Red pullback → Live high break",
+            (
+                "Pattern: Green breakout → Red pullback "
+                "→ Live high break"
+            ),
             "",
         ])
 
@@ -600,26 +959,38 @@ def build_message(signals):
     return "\n".join(lines)
 
 
+# ============================================================
+# SEND ALERTS
+# ============================================================
+
 def send_alerts(signals):
     if not signals:
         print("No new signals to send.")
-        return
+        return None
 
     message = build_message(signals)
-    sent_any = False
 
-    sent_1 = send_telegram(message, TELEGRAM_CHAT_ID) if TELEGRAM_CHAT_ID else False
-    sent_2 = (
-        send_telegram(message, TELEGRAM_CHAT_ID_2)
-        if TELEGRAM_CHAT_ID_2 else False
+    sent_1 = (
+        send_telegram(message, TELEGRAM_CHAT_ID)
+        if TELEGRAM_CHAT_ID
+        else False
     )
 
-    sent_any = sent_1 or sent_2
+    sent_2 = (
+        send_telegram(message, TELEGRAM_CHAT_ID_2)
+        if TELEGRAM_CHAT_ID_2
+        else False
+    )
 
-    if sent_any:
-        print(f"Telegram alert sent for {len(signals)} setup(s).")
+    if sent_1 or sent_2:
+        print(
+            f"Telegram alert sent for "
+            f"{len(signals)} setup(s)."
+        )
     else:
-        print("Telegram alert failed for all configured chats.")
+        print(
+            "Telegram alert failed for all configured chats."
+        )
 
     return sent_1, sent_2
 
@@ -631,96 +1002,184 @@ def send_alerts(signals):
 def main():
     started = time.time()
     now = int(time.time())
+
     history = load_history()
 
-    print(f"Existing signal history: {len(history)}")
+    print(
+        f"Existing signal history: {len(history)}"
+    )
+
+    # --------------------------------------------------------
+    # GET CONTRACTS
+    # --------------------------------------------------------
 
     try:
         contracts = get_contracts()
+
     except Exception as exc:
-        print(f"Could not fetch Gate.io contracts: {exc}")
+        print(
+            f"Could not fetch Gate.io contracts: {exc}"
+        )
         return
 
-    print(f"USDT futures contracts: {len(contracts)}")
+    print(
+        f"USDT futures contracts: {len(contracts)}"
+    )
+
     if not contracts:
         print("No eligible contracts.")
         return
 
+    # --------------------------------------------------------
+    # GET LIVE PRICES
+    # --------------------------------------------------------
+
     try:
         live_prices = get_all_live_prices()
+
     except Exception as exc:
-        print(f"Could not fetch live prices: {exc}")
+        print(
+            f"Could not fetch live prices: {exc}"
+        )
         return
 
-    print(f"Live prices received: {len(live_prices)}")
+    print(
+        f"Live prices received: {len(live_prices)}"
+    )
+
+    # --------------------------------------------------------
+    # BUILD SCAN JOBS
+    # --------------------------------------------------------
 
     scan_jobs = []
+
     for contract in contracts:
         live_price = live_prices.get(contract)
+
         if live_price is None:
             continue
 
         for timeframe in TIMEFRAMES:
-            scan_jobs.append((contract, timeframe, live_price, now))
+            scan_jobs.append((
+                contract,
+                timeframe,
+                live_price,
+                now,
+            ))
 
-    print(f"Scanning {len(scan_jobs)} contract/timeframe combinations...")
+    print(
+        f"Scanning {len(scan_jobs)} "
+        f"contract/timeframe combinations..."
+    )
+
+    # --------------------------------------------------------
+    # EXECUTE SCAN
+    # --------------------------------------------------------
 
     setups = []
     errors = []
 
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+    with ThreadPoolExecutor(
+        max_workers=MAX_WORKERS
+    ) as executor:
+
         futures = {
-            executor.submit(check_contract_timeframe, job): job[:2]
+            executor.submit(
+                check_contract_timeframe,
+                job,
+            ): job[:2]
             for job in scan_jobs
         }
 
         completed_count = 0
+
         for future in as_completed(futures):
             result = future.result()
+
             completed_count += 1
 
             if result is None:
-                continue
+                pass
 
-            if "error" in result:
+            elif "error" in result:
                 errors.append(result)
+
             else:
                 setups.append(result)
 
-            if completed_count % 200 == 0 or completed_count == len(scan_jobs):
-                print(f"Progress: {completed_count}/{len(scan_jobs)}")
+            if (
+                completed_count % 200 == 0
+                or completed_count == len(scan_jobs)
+            ):
+                print(
+                    f"Progress: "
+                    f"{completed_count}/{len(scan_jobs)}"
+                )
+
+    # --------------------------------------------------------
+    # SCAN RESULTS
+    # --------------------------------------------------------
 
     print(f"Setups found: {len(setups)}")
+
     if errors:
-        print(f"API/candle errors: {len(errors)}")
+        print(
+            f"API/candle errors: {len(errors)}"
+        )
+
         for error in errors[:8]:
             print(
-                f"  {error['contract']} {error['timeframe']}: "
+                f"  {error['contract']} "
+                f"{error['timeframe']}: "
                 f"{error['error']}"
             )
 
+    # --------------------------------------------------------
+    # IDENTIFY NEW SIGNALS
+    # --------------------------------------------------------
+
     new_signals = []
+
     for signal in setups:
         key = signal_key(signal)
+
         if key not in history:
             new_signals.append(signal)
+
             history[key] = {
                 "contract": signal["contract"],
                 "timeframe": signal["timeframe"],
-                "candle1_timestamp": signal["candle1_timestamp"],
-                "candle2_timestamp": signal["candle2_timestamp"],
-                "candle3_timestamp": signal["candle3_timestamp"],
+                "candle1_timestamp": (
+                    signal["candle1_timestamp"]
+                ),
+                "candle2_timestamp": (
+                    signal["candle2_timestamp"]
+                ),
+                "candle3_timestamp": (
+                    signal["candle3_timestamp"]
+                ),
                 "level_type": signal["level_type"],
                 "level": signal["level"],
                 "telegram_sent": False,
             }
 
-    print(f"New signals: {len(new_signals)}")
+    print(
+        f"New signals: {len(new_signals)}"
+    )
+
+    # --------------------------------------------------------
+    # SEND UNSENT NEW SIGNALS
+    # --------------------------------------------------------
 
     unsent_signals = []
+
     for signal in new_signals:
         key = signal_key(signal)
-        if not history[key].get("telegram_sent", False):
+
+        if not history[key].get(
+            "telegram_sent",
+            False,
+        ):
             unsent_signals.append(signal)
 
     if unsent_signals:
@@ -728,22 +1187,40 @@ def main():
 
         if result:
             sent_1, sent_2 = result
-            # Mark as sent if at least one configured destination received it.
+
+            # Mark sent if at least one configured destination
+            # successfully received the message.
             if sent_1 or sent_2:
                 for signal in unsent_signals:
-                    history[signal_key(signal)]["telegram_sent"] = True
+                    key = signal_key(signal)
+
+                    history[key]["telegram_sent"] = True
+
     else:
         print("No new Telegram alerts.")
 
+    # --------------------------------------------------------
+    # SAVE HISTORY
+    # --------------------------------------------------------
+
     save_history(history)
 
+    # --------------------------------------------------------
+    # FINISH
+    # --------------------------------------------------------
+
     runtime = time.time() - started
+
     print("=" * 68)
     print("SCAN COMPLETE")
     print(f"Runtime: {runtime:.1f} seconds")
     print(f"History records: {len(history)}")
     print("=" * 68)
 
+
+# ============================================================
+# RUN
+# ============================================================
 
 if __name__ == "__main__":
     main()
