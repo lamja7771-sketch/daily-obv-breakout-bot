@@ -125170,5 +125170,155 @@
     "direction": "LONG",
     "candle_timestamp": 1798675200,
     "telegram_sent": true
+  },
+  "XNI_USDT_LONG_1798761600": {
+    "contract": "XNI_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "LAB_USDT_LONG_1798761600": {
+    "contract": "LAB_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "AIO_USDT_LONG_1798761600": {
+    "contract": "AIO_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "LEN_USDT_LONG_1798761600": {
+    "contract": "LEN_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "KITE_USDT_LONG_1798761600": {
+    "contract": "KITE_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "TMUS_USDT_LONG_1798761600": {
+    "contract": "TMUS_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "FSLR_USDT_LONG_1798761600": {
+    "contract": "FSLR_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "SPCX_USDT_LONG_1798761600": {
+    "contract": "SPCX_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "KWEB_USDT_LONG_1798761600": {
+    "contract": "KWEB_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "NAORIS_USDT_LONG_1798761600": {
+    "contract": "NAORIS_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "TBT_USDT_LONG_1798761600": {
+    "contract": "TBT_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "LAOPU_USDT_LONG_1798761600": {
+    "contract": "LAOPU_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "NOC_USDT_LONG_1798761600": {
+    "contract": "NOC_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "RIF_USDT_LONG_1798761600": {
+    "contract": "RIF_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "RVN_USDT_LONG_1798761600": {
+    "contract": "RVN_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "WET_USDT_LONG_1798761600": {
+    "contract": "WET_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "REZ_USDT_LONG_1798761600": {
+    "contract": "REZ_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "CPNG_USDT_LONG_1798761600": {
+    "contract": "CPNG_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "TAG_USDT_LONG_1798761600": {
+    "contract": "TAG_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "UB_USDT_LONG_1798761600": {
+    "contract": "UB_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "HUMA_USDT_LONG_1798761600": {
+    "contract": "HUMA_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "SIREN_USDT_LONG_1798761600": {
+    "contract": "SIREN_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "MSCI_USDT_LONG_1798761600": {
+    "contract": "MSCI_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "YGG_USDT_LONG_1798761600": {
+    "contract": "YGG_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
+  },
+  "CETUS_USDT_LONG_1798761600": {
+    "contract": "CETUS_USDT",
+    "direction": "LONG",
+    "candle_timestamp": 1798761600,
+    "telegram_sent": true
   }
 }
