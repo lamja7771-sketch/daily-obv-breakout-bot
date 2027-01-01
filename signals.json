@@ -125614,5 +125614,155 @@
     "direction": "LONG",
     "candle_timestamp": 1798761600,
     "telegram_sent": true
+  },
+  "ANDD_USDT_1h_1798812000_1798815600_1798819200_REPEATED-TEST ZONE_4.141": {
+    "contract": "ANDD_USDT",
+    "timeframe": "1h",
+    "candle1_timestamp": 1798812000,
+    "candle2_timestamp": 1798815600,
+    "candle3_timestamp": 1798819200,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 4.141,
+    "telegram_sent": true
+  },
+  "ASX_USDT_4h_1798790400_1798804800_1798819200_SMA50_30.8842": {
+    "contract": "ASX_USDT",
+    "timeframe": "4h",
+    "candle1_timestamp": 1798790400,
+    "candle2_timestamp": 1798804800,
+    "candle3_timestamp": 1798819200,
+    "level_type": "SMA50",
+    "level": 30.8842,
+    "telegram_sent": true
+  },
+  "BEIGENE_USDT_4h_1798790400_1798804800_1798819200_REPEATED-TEST ZONE_43.23": {
+    "contract": "BEIGENE_USDT",
+    "timeframe": "4h",
+    "candle1_timestamp": 1798790400,
+    "candle2_timestamp": 1798804800,
+    "candle3_timestamp": 1798819200,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 43.23,
+    "telegram_sent": true
+  },
+  "BLUAI_USDT_15m_1798817400_1798818300_1798819200_REPEATED-TEST ZONE_0.006766": {
+    "contract": "BLUAI_USDT",
+    "timeframe": "15m",
+    "candle1_timestamp": 1798817400,
+    "candle2_timestamp": 1798818300,
+    "candle3_timestamp": 1798819200,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 0.006766,
+    "telegram_sent": true
+  },
+  "CETUS_USDT_15m_1798817400_1798818300_1798819200_REPEATED-TEST ZONE_0.01486": {
+    "contract": "CETUS_USDT",
+    "timeframe": "15m",
+    "candle1_timestamp": 1798817400,
+    "candle2_timestamp": 1798818300,
+    "candle3_timestamp": 1798819200,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 0.01486,
+    "telegram_sent": true
+  },
+  "CLO_USDT_15m_1798817400_1798818300_1798819200_SMA50_0.0550258": {
+    "contract": "CLO_USDT",
+    "timeframe": "15m",
+    "candle1_timestamp": 1798817400,
+    "candle2_timestamp": 1798818300,
+    "candle3_timestamp": 1798819200,
+    "level_type": "SMA50",
+    "level": 0.0550258,
+    "telegram_sent": true
+  },
+  "COST_USDT_4h_1798790400_1798804800_1798819200_REPEATED-TEST ZONE_1052.88": {
+    "contract": "COST_USDT",
+    "timeframe": "4h",
+    "candle1_timestamp": 1798790400,
+    "candle2_timestamp": 1798804800,
+    "candle3_timestamp": 1798819200,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 1052.88,
+    "telegram_sent": true
+  },
+  "EDU_USDT_4h_1798790400_1798804800_1798819200_REPEATED-TEST ZONE_0.03248": {
+    "contract": "EDU_USDT",
+    "timeframe": "4h",
+    "candle1_timestamp": 1798790400,
+    "candle2_timestamp": 1798804800,
+    "candle3_timestamp": 1798819200,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 0.03248,
+    "telegram_sent": true
+  },
+  "KGEN_USDT_15m_1798817400_1798818300_1798819200_REPEATED-TEST ZONE_0.07268": {
+    "contract": "KGEN_USDT",
+    "timeframe": "15m",
+    "candle1_timestamp": 1798817400,
+    "candle2_timestamp": 1798818300,
+    "candle3_timestamp": 1798819200,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 0.07268,
+    "telegram_sent": true
+  },
+  "MANTRA_USDT_15m_1798817400_1798818300_1798819200_SMA50_0.0011611": {
+    "contract": "MANTRA_USDT",
+    "timeframe": "15m",
+    "candle1_timestamp": 1798817400,
+    "candle2_timestamp": 1798818300,
+    "candle3_timestamp": 1798819200,
+    "level_type": "SMA50",
+    "level": 0.0011611,
+    "telegram_sent": true
+  },
+  "SCR_USDT_15m_1798817400_1798818300_1798819200_SMA50_0.0147444": {
+    "contract": "SCR_USDT",
+    "timeframe": "15m",
+    "candle1_timestamp": 1798817400,
+    "candle2_timestamp": 1798818300,
+    "candle3_timestamp": 1798819200,
+    "level_type": "SMA50",
+    "level": 0.0147444,
+    "telegram_sent": true
+  },
+  "SHTECH_USDT_4h_1798790400_1798804800_1798819200_REPEATED-TEST ZONE_15.77": {
+    "contract": "SHTECH_USDT",
+    "timeframe": "4h",
+    "candle1_timestamp": 1798790400,
+    "candle2_timestamp": 1798804800,
+    "candle3_timestamp": 1798819200,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 15.77,
+    "telegram_sent": true
+  },
+  "WET_USDT_1h_1798812000_1798815600_1798819200_REPEATED-TEST ZONE_0.03923": {
+    "contract": "WET_USDT",
+    "timeframe": "1h",
+    "candle1_timestamp": 1798812000,
+    "candle2_timestamp": 1798815600,
+    "candle3_timestamp": 1798819200,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 0.03923,
+    "telegram_sent": true
+  },
+  "XPT_USDT_4h_1798790400_1798804800_1798819200_REPEATED-TEST ZONE_1450.48": {
+    "contract": "XPT_USDT",
+    "timeframe": "4h",
+    "candle1_timestamp": 1798790400,
+    "candle2_timestamp": 1798804800,
+    "candle3_timestamp": 1798819200,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 1450.48,
+    "telegram_sent": true
+  },
+  "龙虾_USDT_15m_1798817400_1798818300_1798819200_REPEATED-TEST ZONE_0.012676": {
+    "contract": "龙虾_USDT",
+    "timeframe": "15m",
+    "candle1_timestamp": 1798817400,
+    "candle2_timestamp": 1798818300,
+    "candle3_timestamp": 1798819200,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 0.012676,
+    "telegram_sent": true
   }
 }
