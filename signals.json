@@ -125904,5 +125904,25 @@
     "level_type": "REPEATED-TEST ZONE",
     "level": 9.652,
     "telegram_sent": true
+  },
+  "FIGHT_USDT_4h_1798848000_1798862400_1798876800_REPEATED-TEST ZONE_0.015616": {
+    "contract": "FIGHT_USDT",
+    "timeframe": "4h",
+    "candle1_timestamp": 1798848000,
+    "candle2_timestamp": 1798862400,
+    "candle3_timestamp": 1798876800,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 0.015616,
+    "telegram_sent": true
+  },
+  "JD_USDT_1h_1798873200_1798876800_1798880400_REPEATED-TEST ZONE_26.525": {
+    "contract": "JD_USDT",
+    "timeframe": "1h",
+    "candle1_timestamp": 1798873200,
+    "candle2_timestamp": 1798876800,
+    "candle3_timestamp": 1798880400,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 26.525,
+    "telegram_sent": true
   }
 }
