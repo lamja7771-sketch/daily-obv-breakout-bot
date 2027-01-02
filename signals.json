@@ -125874,5 +125874,35 @@
     "level_type": "REPEATED-TEST ZONE",
     "level": 41.63,
     "telegram_sent": true
+  },
+  "AUS200_USDT_4h_1798819200_1798833600_1798848000_REPEATED-TEST ZONE_5823.56": {
+    "contract": "AUS200_USDT",
+    "timeframe": "4h",
+    "candle1_timestamp": 1798819200,
+    "candle2_timestamp": 1798833600,
+    "candle3_timestamp": 1798848000,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 5823.56,
+    "telegram_sent": true
+  },
+  "JIO_USDT_1h_1798848000_1798851600_1798855200_REPEATED-TEST ZONE_15.009": {
+    "contract": "JIO_USDT",
+    "timeframe": "1h",
+    "candle1_timestamp": 1798848000,
+    "candle2_timestamp": 1798851600,
+    "candle3_timestamp": 1798855200,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 15.009,
+    "telegram_sent": true
+  },
+  "VALE_USDT_4h_1798819200_1798833600_1798848000_REPEATED-TEST ZONE_9.652": {
+    "contract": "VALE_USDT",
+    "timeframe": "4h",
+    "candle1_timestamp": 1798819200,
+    "candle2_timestamp": 1798833600,
+    "candle3_timestamp": 1798848000,
+    "level_type": "REPEATED-TEST ZONE",
+    "level": 9.652,
+    "telegram_sent": true
   }
 }
